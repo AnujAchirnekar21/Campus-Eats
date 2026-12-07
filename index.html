@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusEats — QueueX | Smart Campus Food Management</title>
+  <meta
+    name="description"
+    content="CampusEats builds QueueX — a smart campus food management platform for small and medium college canteens combining timetable demand prediction, smart counter allocation, and hybrid digital + physical queues."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="CampusEats Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" />
+            <path d="M7.5 12.5L10.5 15.5L16.5 8.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CampusEats</span>
+          <span class="brand-tag">QueueX</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#problem">Problem &amp; Vision</a>
+        <a href="#prototype">Live Prototype</a>
+        <a href="#innovations">Innovations</a>
+        <a href="#competitors">Market Edge</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#prototype" class="btn btn-primary btn-sm" id="navDemoBtn">
+          Launch QueueX Demo
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#problem">Problem &amp; Vision</a>
+      <a href="#prototype">Live Prototype</a>
+      <a href="#innovations">Innovations</a>
+      <a href="#competitors">Market Edge</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            CAMPUS FOOD TECHNOLOGY · BUILT FOR COLLEGE CANTEENS
+          </div>
+          <h1>
+            End lunch-break canteen chaos
+            <span class="text-accent">before the bell rings.</span>
+          </h1>
+          <p class="hero-subtitle">
+            <strong>QueueX</strong> (<em>Tap. Track. Snack!</em>) is CampusEats’ smart food management
+            system for small and medium college canteens—uniting timetable-based demand prediction,
+            smart counter balancing, and a hybrid digital + physical queue.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#prototype" class="btn btn-primary btn-lg">
+              Try Live QueueX Prototype
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#innovations" class="btn btn-secondary btn-lg">
+              Explore 6 Innovations
+            </a>
+          </div>
+
+          <div class="hero-proof-strip">
+            <div class="proof-item">
+              <span class="proof-value">3 Pillars</span>
+              <span class="proof-label">Intelligence · Efficiency · Accessibility</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-item">
+              <span class="proof-value">Hybrid Queue</span>
+              <span class="proof-label">QR Digital + Physical Kiosk Tokens</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-item">
+              <span class="proof-value">Freemium</span>
+              <span class="proof-label">Free core tier for campus adoption</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Synchronized Hero Preview Card -->
+        <div class="hero-preview-wrap">
+          <div class="hero-token-card" id="heroTokenCard">
+            <div class="token-card-header">
+              <div>
+                <span class="token-card-kicker">QUEUEX · LIVE STUDENT VIEW</span>
+                <div class="token-card-sub">Synced with live prototype state</div>
+              </div>
+              <span class="live-badge">
+                <span class="pulse-dot green"></span> LIVE SYNC
+              </span>
+            </div>
+
+            <div class="hero-token-main">
+              <div>
+                <div class="token-label">YOUR TOKEN</div>
+                <div class="token-number mono" id="heroTokenCode">QX-024</div>
+              </div>
+              <div class="token-counter-chip" id="heroCounterChip">Counter 1 · Snacks</div>
+            </div>
+
+            <div class="hero-token-stats">
+              <div class="stat-box">
+                <div class="stat-num mono" id="heroOrdersAhead">4</div>
+                <div class="stat-desc">Orders ahead</div>
+              </div>
+              <div class="stat-box accent">
+                <div class="stat-num mono" id="heroWaitRange">6–9 min</div>
+                <div class="stat-desc">Dynamic wait</div>
+              </div>
+            </div>
+
+            <div class="hero-status-bar">
+              <div class="status-row">
+                <span class="status-label">Order status</span>
+                <span class="status-pill preparing" id="heroStatusBadge">Preparing</span>
+              </div>
+              <p class="status-hint" id="heroStatusHint">
+                Your order will be announced when ready. No need to stand in line.
+              </p>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="heroProgressFill" style="width: 55%;"></div>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <span>Next rush alert: <strong>12:30 PM Lunch Break</strong></span>
+              <a href="#prototype" class="inline-link">Control in Demo →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Three Pillars Section -->
+    <section class="section section-tinted" id="problem">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">THE REAL PROBLEM</span>
+          <h2>It isn’t just a missing app. It’s broken canteen coordination.</h2>
+          <p>
+            During a 30-minute college lunch break, hundreds of students arrive at once. Without
+            coordination between class schedules, kitchen prep, and pickup counters, queues stall.
+          </p>
+        </div>
+
+        <div class="problem-comparison">
+          <div class="problem-card">
+            <h3>What happens in traditional college canteens</h3>
+            <ul class="check-list cross">
+              <li>Hundreds of students enter within the same 10-minute break window</li>
+              <li>One counter gets 15+ orders while an adjacent counter sits nearly idle</li>
+              <li>Students wait without knowing whether food takes 4 minutes or 18 minutes</li>
+              <li>Popular items sell out unexpectedly while slow-moving food is wasted</li>
+              <li>Students without smartphones or mobile data get left out of digital-only systems</li>
+            </ul>
+          </div>
+          <div class="solution-card">
+            <h3>How CampusEats solves it with QueueX</h3>
+            <ul class="check-list tick">
+              <li><strong>Predict before the rush</strong> using college timetables &amp; order history</li>
+              <li><strong>Balance counter loads</strong> automatically across preparation stations</li>
+              <li><strong>Show dynamic wait ranges</strong> (e.g., 6–9 min) from live kitchen speed</li>
+              <li><strong>Unify digital &amp; physical tokens</strong> in one fair centralized queue</li>
+              <li><strong>Track stock &amp; group orders</strong> so kitchens prep smarter with less waste</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-badge intelligence">01 · INTELLIGENCE</div>
+            <h3>Predict before the rush</h3>
+            <p>
+              Tie college class timetables directly to kitchen prep alerts so canteen staff pre-batch
+              high-demand snacks before 12:30 PM queues ever form.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-badge efficiency">02 · EFFICIENCY</div>
+            <h3>Manage every queue</h3>
+            <p>
+              Coordinate student mobile orders, walk-in physical tokens, and counter workloads from a
+              single live staff dashboard with smart counter allocation.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-badge accessibility">03 · ACCESSIBILITY</div>
+            <h3>Technology for everyone</h3>
+            <p>
+              Affordable freemium software built for small and medium canteens—usable via QR scan,
+              counter kiosk, or manual staff token even without internet.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive QueueX Prototype Workspace -->
+    <section class="section prototype-section" id="prototype">
+      <div class="container">
+        <div class="prototype-top-bar">
+          <div>
+            <span class="section-tag">INTERACTIVE LIVE PROTOTYPE</span>
+            <h2>Experience QueueX End-to-End</h2>
+            <p class="prototype-desc">
+              All four components share one live queue state. Place a student or group order, issue a
+              walk-in physical token, advance kitchen prep as staff, and watch wait times &amp;
+              analytics update in real time.
+            </p>
+          </div>
+          <div class="prototype-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="simulateRushBtn">
+              ⚡ Simulate Lunch Rush (+3 Orders)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">
+              ↺ Reset Demo Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Component Switcher Tabs -->
+        <div class="workspace-shell" id="workspaceShell">
+          <div class="workspace-tabs" role="tablist" aria-label="QueueX Components">
+            <button
+              class="ws-tab active"
+              role="tab"
+              aria-selected="true"
+              data-tab="student"
+              id="tab-student"
+            >
+              <span class="tab-icon">📱</span>
+              <span>
+                <strong>1. Student Portal</strong>
+                <small>QR Menu, Group Order &amp; Live Token</small>
+              </span>
+            </button>
+            <button
+              class="ws-tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="staff"
+              id="tab-staff"
+            >
+              <span class="tab-icon">🍳</span>
+              <span>
+                <strong>2. Staff Dashboard</strong>
+                <small>KDS, Hybrid Tokens &amp; Stock</small>
+              </span>
+              <span class="tab-count mono" id="staffPendingBadge">0</span>
+            </button>
+            <button
+              class="ws-tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="intelligence"
+              id="tab-intelligence"
+            >
+              <span class="tab-icon">🧠</span>
+              <span>
+                <strong>3. Queue Intelligence</strong>
+                <small>Timetable Forecast &amp; Counter Load</small>
+              </span>
+            </button>
+            <button
+              class="ws-tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="admin"
+              id="tab-admin"
+            >
+              <span class="tab-icon">📊</span>
+              <span>
+                <strong>4. Admin &amp; Pilot Metrics</strong>
+                <small>Wait Reduction &amp; Waste Insights</small>
+              </span>
+            </button>
+          </div>
+
+          <!-- Toast Notification Banner inside Workspace -->
+          <div class="ws-toast-area" id="wsToastArea" aria-live="polite"></div>
+
+          <!-- PANEL 1: STUDENT PORTAL -->
+          <div class="ws-panel active" id="panel-student" role="tabpanel" aria-labelledby="tab-student">
+            <div class="student-layout">
+              <!-- Left: Menu + Smart Counter + Group Order -->
+              <div class="student-menu-col">
+                <div class="panel-subheader">
+                  <div>
+                    <span class="qr-pill">QR SCANNED: MAIN CANTEEN · TABLET / MOBILE</span>
+                    <h3>Today’s Canteen Menu</h3>
+                  </div>
+                  <div class="category-filters" id="menuCategoryFilters">
+                    <button type="button" class="filter-chip active" data-cat="All">All</button>
+                    <button type="button" class="filter-chip" data-cat="Snacks">Snacks</button>
+                    <button type="button" class="filter-chip" data-cat="Meals">Meals</button>
+                    <button type="button" class="filter-chip" data-cat="Beverages">Beverages</button>
+                  </div>
+                </div>
+
+                <!-- Smart Counter Recommendation Strip -->
+                <div class="smart-banner" id="smartCounterBanner">
+                  <div class="smart-banner-icon">⚡</div>
+                  <div>
+                    <strong>Smart Counter Allocation Active:</strong>
+                    <span id="recommendedCounterText">
+                      Calculating optimal counter workload...
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Menu Grid -->
+                <div class="menu-grid" id="studentMenuGrid"></div>
+              </div>
+
+              <!-- Right: Cart + Group Ordering + Active Token Tracker -->
+              <div class="student-side-col">
+                <!-- Cart & Group Order Box -->
+                <div class="ws-card">
+                  <div class="ws-card-head">
+                    <h4>Your Order Bag</h4>
+                    <label class="toggle-inline">
+                      <input type="checkbox" id="groupOrderToggle" />
+                      <span>Smart Group Order</span>
+                    </label>
+                  </div>
+
+                  <div class="group-order-box" id="groupOrderBox" hidden>
+                    <label class="field-label" for="groupMembersInput">
+                      Friends sharing this pickup (auto-combines kitchen items &amp; splits bill):
+                    </label>
+                    <input
+                      type="text"
+                      id="groupMembersInput"
+                      class="text-input"
+                      value="Aarav, Priya, Rohan"
+                      placeholder="e.g., Aarav, Priya, Rohan"
+                    />
+                  </div>
+
+                  <div class="cart-items" id="cartItemsList">
+                    <div class="empty-cart">Select items from the menu to place a new order.</div>
+                  </div>
+
+                  <div class="cart-summary" id="cartSummary" hidden>
+                    <div class="summary-row">
+                      <span>Recommended Counter</span>
+                      <strong id="cartCounterLabel">Counter 1</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>Estimated Wait Range</span>
+                      <strong class="mono text-indigo" id="cartEstWait">5–8 min</strong>
+                    </div>
+                    <div class="summary-row total">
+                      <span>Total Payable</span>
+                      <strong class="mono" id="cartTotalAmount">₹0</strong>
+                    </div>
+                    <div class="split-preview" id="splitBillPreview" hidden></div>
+                    <button type="button" class="btn btn-primary btn-full" id="placeOrderBtn">
+                      Generate QueueX Token
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Token Tracker -->
+                <div class="ws-card tracker-card">
+                  <div class="ws-card-head">
+                    <h4>Live Token Tracker</h4>
+                    <select id="trackedTokenSelect" class="select-compact" aria-label="Select tracked token"></select>
+                  </div>
+
+                  <div id="activeTrackerBody"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: STAFF DASHBOARD & HYBRID QUEUE -->
+          <div class="ws-panel" id="panel-staff" role="tabpanel" aria-labelledby="tab-staff" hidden>
+            <!-- Top Live Counter Display Strip (ESP32 / LCD Simulation) -->
+            <div class="kds-display-strip">
+              <div class="kds-display-label">
+                <span class="mono">ESP32 / LCD COUNTER DISPLAY</span>
+                <small>Unified Digital (QX) + Physical (PHY) Queue</small>
+              </div>
+              <div class="kds-ticker">
+                <div class="ticker-group">
+                  <span class="ticker-tag ready">NOW SERVING</span>
+                  <div class="ticker-tokens mono" id="lcdReadyTokens">—</div>
+                </div>
+                <div class="ticker-group">
+                  <span class="ticker-tag prep">PREPARING</span>
+                  <div class="ticker-tokens mono" id="lcdPrepTokens">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Counter Workload Bars + Hybrid Physical Token Issuer -->
+            <div class="staff-top-grid">
+              <div class="ws-card">
+                <div class="ws-card-head">
+                  <h4>Smart Counter Workload Monitor</h4>
+                  <span class="badge-subtle">Auto-routes new orders</span>
+                </div>
+                <div class="counter-bars" id="staffCounterBars"></div>
+              </div>
+
+              <div class="ws-card hybrid-issuer-card">
+                <div class="ws-card-head">
+                  <h4>Hybrid Queue: Issue Physical Token</h4>
+                  <span class="badge-subtle green">No smartphone needed</span>
+                </div>
+                <p class="small-muted">
+                  For students without a smartphone, battery, or internet—issue a walk-in token into
+                  the exact same queue.
+                </p>
+                <div class="hybrid-form">
+                  <select id="physicalItemSelect" class="text-input" aria-label="Select walk-in item"></select>
+                  <button type="button" class="btn btn-primary" id="issuePhysicalBtn">
+                    + Issue Physical Token
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kitchen Order Queue + Stock Control -->
+            <div class="staff-main-grid">
+              <div class="ws-card">
+                <div class="ws-card-head wrap">
+                  <h4>Live Kitchen Order Queue</h4>
+                  <div class="category-filters" id="staffOrderFilters">
+                    <button type="button" class="filter-chip active" data-status="Active">Active</button>
+                    <button type="button" class="filter-chip" data-status="Queued">Queued</button>
+                    <button type="button" class="filter-chip" data-status="Preparing">Preparing</button>
+                    <button type="button" class="filter-chip" data-status="Ready">Ready</button>
+                    <button type="button" class="filter-chip" data-status="Collected">Collected</button>
+                  </div>
+                </div>
+                <div class="kds-orders-grid" id="staffOrdersGrid"></div>
+              </div>
+
+              <div class="ws-card">
+                <div class="ws-card-head">
+                  <h4>Smart Food Availability</h4>
+                  <span class="badge-subtle">Auto-syncs menu</span>
+                </div>
+                <p class="small-muted">
+                  Adjust remaining portions. Items hitting <code>0</code> automatically mark
+                  unavailable on the Student Portal.
+                </p>
+                <div class="stock-list" id="staffStockList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: QUEUE INTELLIGENCE & TIMETABLE FORECASTING -->
+          <div class="ws-panel" id="panel-intelligence" role="tabpanel" aria-labelledby="tab-intelligence" hidden>
+            <div class="intel-grid">
+              <div class="ws-card">
+                <div class="ws-card-head">
+                  <h4>Class-Timetable Demand Predictor</h4>
+                  <span class="badge-subtle indigo">Proposed USP</span>
+                </div>
+                <p class="small-muted">
+                  Select a college schedule slot to see how QueueX forecasts canteen surges and
+                  alerts kitchen staff before students arrive.
+                </p>
+
+                <div class="timetable-slots" id="timetableSlots"></div>
+
+                <div class="prep-alert-box" id="prepAlertBox"></div>
+              </div>
+
+              <div class="ws-card">
+                <div class="ws-card-head">
+                  <h4>Predicted Lunch Demand vs. Kitchen Capacity</h4>
+                  <span class="badge-subtle">Rule-based + Historical Model</span>
+                </div>
+                <div class="chart-container" id="demandForecastChart"></div>
+
+                <div class="formula-box">
+                  <h5>Dynamic Waiting-Time Range Formula</h5>
+                  <p class="mono formula-line">
+                    Wait Range = (Counter Backlog × Avg Prep Load + Item Base Time) ± Speed Variance
+                  </p>
+                  <p class="small-muted">
+                    Instead of a brittle fixed number (e.g., always saying "10 min"), QueueX displays
+                    a realistic range like <strong class="mono">6–9 min</strong> that adjusts live
+                    whenever counters speed up or slow down.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: ADMIN & PILOT METRICS -->
+          <div class="ws-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
+            <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+
+            <div class="admin-charts-grid">
+              <div class="ws-card">
+                <div class="ws-card-head">
+                  <h4>Illustrative Pilot Impact: Waiting Time Comparison</h4>
+                  <span class="badge-subtle">Hypothetical Pilot Benchmark</span>
+                </div>
+                <p class="small-muted">
+                  Target metric framework to prove CampusEats’ value during a live college canteen
+                  before-and-after pilot (illustrative sample targets, not yet field-measured).
+                </p>
+                <div class="pilot-bars" id="pilotWaitChart"></div>
+              </div>
+
+              <div class="ws-card">
+                <div class="ws-card-head">
+                  <h4>Smart Waste Reduction &amp; Prep Suggestions</h4>
+                  <span class="badge-subtle green">Inventory Intelligence</span>
+                </div>
+                <div class="waste-table-wrap" id="wasteInsightsTable"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Innovations Section -->
+    <section class="section section-tinted" id="innovations">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">BEYOND DIGITAL TOKENS</span>
+          <h2>Six Practical Innovations Built for Real Campus Canteens</h2>
+          <p>
+            QR ordering alone is table stakes. QueueX combines all three core differentiators—queue
+            intelligence, smart counter allocation, and hybrid accessibility—into one focused system.
+          </p>
+        </div>
+
+        <div class="innovations-grid">
+          <article class="inno-card featured">
+            <span class="inno-num mono">01</span>
+            <h3>Class-Timetable Demand Prediction</h3>
+            <p>
+              Combines scheduled department break timings with historical order volume to warn staff
+              before a 12:30 PM rush hits—reducing reactive bottlenecks.
+            </p>
+          </article>
+          <article class="inno-card">
+            <span class="inno-num mono">02</span>
+            <h3>Smart Counter Allocation</h3>
+            <p>
+              Monitors live pending load and preparation capabilities per counter, steering orders
+              away from overloaded queues toward faster stations.
+            </p>
+          </article>
+          <article class="inno-card">
+            <span class="inno-num mono">03</span>
+            <h3>Dynamic Waiting-Time Prediction</h3>
+            <p>
+              Replaces static guesses with live time ranges (e.g. 6–9 min) calculated from item
+              prep complexity, pending orders, and real-time kitchen pace.
+            </p>
+          </article>
+          <article class="inno-card">
+            <span class="inno-num mono">04</span>
+            <h3>Hybrid Queue (Digital + Physical)</h3>
+            <p>
+              Students without smartphones or mobile data receive physical kiosk/staff tokens in the
+              exact same centralized queue, plus manual fallback reliability.
+            </p>
+          </article>
+          <article class="inno-card">
+            <span class="inno-num mono">05</span>
+            <h3>Smart Food Availability &amp; Waste Control</h3>
+            <p>
+              Live portion tracking automatically hides sold-out dishes and recommends daily prep
+              quantities to curb both stockouts and leftover food waste.
+            </p>
+          </article>
+          <article class="inno-card">
+            <span class="inno-num mono">06</span>
+            <h3>Smart Group Ordering</h3>
+            <p>
+              Friend groups build one shared cart with individual split-bill breakdown while the
+              kitchen batches duplicate items into one coordinated ticket.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Research & Differentiation Matrix -->
+    <section class="section" id="competitors">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">COMPETITOR LANDSCAPE &amp; HONEST POSITIONING</span>
+          <h2>Where CampusEats Stands in the Market</h2>
+          <p>
+            Platforms like SmartQ, SpaceBasic, MealPe, and BiteSite prove campus food ordering is an
+            established category. Our edge is focused execution for small and medium college canteens
+            around timetable prediction, hybrid access, and counter balancing.
+          </p>
+        </div>
+
+        <div class="table-card">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>SmartQ</th>
+                <th>SpaceBasic</th>
+                <th>MealPe</th>
+                <th>BiteSite</th>
+                <th class="highlight-col">QueueX (CampusEats)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Digital ordering</td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td class="highlight-col"><span class="cell-yes">Live in Demo</span></td>
+              </tr>
+              <tr>
+                <td>Campus focus</td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td class="highlight-col"><span class="cell-yes">SMBs &amp; Colleges</span></td>
+              </tr>
+              <tr>
+                <td>QR access</td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td class="highlight-col"><span class="cell-yes">Core Flow</span></td>
+              </tr>
+              <tr>
+                <td>Live order tracking</td>
+                <td><span class="cell-yes">Available</span></td>
+                <td><span class="cell-verify">Varies</span></td>
+                <td><span class="cell-verify">Varies</span></td>
+                <td><span class="cell-yes">Yes</span></td>
+                <td class="highlight-col"><span class="cell-yes">Real-Time Sync</span></td>
+              </tr>
+              <tr>
+                <td>Dynamic waiting-time prediction</td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td class="highlight-col"><span class="cell-core">Core Goal</span></td>
+              </tr>
+              <tr>
+                <td>Hybrid physical + digital queue</td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td class="highlight-col"><span class="cell-core">Unified Queue</span></td>
+              </tr>
+              <tr>
+                <td>Class timetable forecasting</td>
+                <td><span class="cell-muted">Not established</span></td>
+                <td><span class="cell-muted">Not established</span></td>
+                <td><span class="cell-muted">Not established</span></td>
+                <td><span class="cell-muted">Not established</span></td>
+                <td class="highlight-col"><span class="cell-core">Proposed USP</span></td>
+              </tr>
+              <tr>
+                <td>Smart counter balancing</td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td><span class="cell-verify">Verify</span></td>
+                <td class="highlight-col"><span class="cell-core">Active Routing</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-footnote">
+            <em>Yes / Available</em> indicates publicly documented capabilities from preliminary
+            competitor review. <em>Verify</em> means the feature was not established from reviewed
+            public sources—not that the competitor definitely lacks it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap & Freemium Pricing Section -->
+    <section class="section section-tinted" id="pricing">
+      <div class="container">
+        <div class="roadmap-pricing-grid">
+          <!-- 3-Phase Roadmap -->
+          <div>
+            <span class="section-tag">EXECUTION ROADMAP</span>
+            <h2>Built in Three Practical Phases</h2>
+            <p class="section-sub-left">
+              Designed for lean campus deployment—starting with zero-hardware software and scaling
+              to smart analytics and counter hardware.
+            </p>
+
+            <div class="roadmap-steps">
+              <div class="roadmap-step">
+                <div class="step-badge active">Phase 1</div>
+                <div>
+                  <h4>Core Product (Prototype Live Here)</h4>
+                  <p>
+                    Student QR ordering portal, digital token generation, staff KDS dashboard, live
+                    queue position, basic wait estimates, and centralized database sync.
+                  </p>
+                </div>
+              </div>
+              <div class="roadmap-step">
+                <div class="step-badge">Phase 2</div>
+                <div>
+                  <h4>Queue Intelligence</h4>
+                  <p>
+                    Adaptive waiting-time ranges, college timetable demand forecasting, smart counter
+                    allocation, and inventory waste tracking.
+                  </p>
+                </div>
+              </div>
+              <div class="roadmap-step">
+                <div class="step-badge">Phase 3</div>
+                <div>
+                  <h4>Hybrid Hardware &amp; Scale</h4>
+                  <p>
+                    Physical token kiosk mode, ESP32/LCD counter display integration, group ordering
+                    settlements, and offline-first canteen resilience.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Freemium Business Model -->
+          <div>
+            <span class="section-tag">BUSINESS MODEL · FREEMIUM</span>
+            <h2>Free Core Access. Paid Intelligence.</h2>
+            <p class="section-sub-left">
+              Tailored for small and medium college canteens: start completely free with digital
+              tokens, then unlock AI forecasting and multi-counter optimization as volume grows.
+            </p>
+
+            <div class="pricing-cards">
+              <div class="pricing-card">
+                <div class="tier-head">
+                  <span class="tier-name">Starter Canteen</span>
+                  <span class="tier-price mono">₹0 <small>/ month</small></span>
+                </div>
+                <p class="tier-desc">Everything needed to replace paper slips and shouting token numbers.</p>
+                <ul class="check-list tick compact">
+                  <li>QR menu &amp; digital token generation</li>
+                  <li>Single-counter Staff Dashboard</li>
+                  <li>Live order status &amp; ready alerts</li>
+                </ul>
+              </div>
+
+              <div class="pricing-card pro">
+                <div class="tier-head">
+                  <div>
+                    <span class="tier-badge">RECOMMENDED</span>
+                    <span class="tier-name">QueueX Pro</span>
+                  </div>
+                  <span class="tier-price mono">₹1,499 <small>/ month</small></span>
+                </div>
+                <p class="tier-desc">Full queue intelligence suite to cut rush-hour bottlenecks &amp; waste.</p>
+                <ul class="check-list tick compact">
+                  <li>Timetable-based demand forecasting &amp; prep alerts</li>
+                  <li>Smart counter allocation &amp; dynamic wait ranges</li>
+                  <li>Inventory tracking, waste analytics &amp; group ordering</li>
+                  <li>Optional ESP32/LCD + Physical Kiosk add-on</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">CampusEats · <span>QueueX</span></div>
+        <p class="footer-tagline">
+          Tap. Track. Snack! — Smart campus food management for small and medium college canteens.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#problem">Vision</a>
+        <a href="#prototype">Live Prototype</a>
+        <a href="#innovations">Innovations</a>
+        <a href="#competitors">Competitors</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
